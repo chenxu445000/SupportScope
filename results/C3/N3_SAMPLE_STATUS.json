@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "samples": 32,
+  "eligible_pairs": 11383,
+  "starts_per_sample": 16,
+  "seed": 20261112,
+  "samples_with_distinct_record_compatible_alternatives": 8,
+  "samples_with_any_record_compatible_candidate": 11,
+  "samples_without_an_alternative": "no uniqueness inference",
+  "exact_moment_uniqueness": "NOT proved or disproved by approximate fitting",
+  "record_compatibility": "192-bit interval moments contained with zero tolerance",
+  "seconds": 40.08041791600408,
+  "plan_sha256": "39b67eb54f63e6a4d7dc585a4c63a7784a5ec6e8b65a0cf3aa2d222b6d3bca18",
+  "private_solver_vectors": "retained locally; no annotation IDs or coordinates released",
+  "solver_calls": 512,
+  "solver_successful_termination_count": 500,
+  "samples_with_at_least_one_numerical_fit": 31
+}

@@ -1,0 +1,8 @@
+{
+  "constructed_example": true,
+  "empirical_experiment_input": false,
+  "coordinate_JSON_sha256": "214a44a90dbe27075c95d19ca511f57709d752bac74f127751e9cabdae718e36",
+  "source_record_sha256": "cd9099ce546c0aff8005af133e5965faff382a5cdf642762a6ef59376a9b22ff",
+  "evaluator_descriptor": "path-free derived example descriptor, not original evaluator F",
+  "source_error_upper": 8.125668332420676e-17
+}

@@ -1,0 +1,166 @@
+{
+  "kind": "constructed illustration, not an experiment",
+  "status": "PASS",
+  "equation": "e_i = squared_distance / (2 v_i (A_s + epsilon))",
+  "COCO_joint_index": 0,
+  "variance_binary64_hex": "0x1.626b2f23033a6p-9",
+  "variance": {
+    "numerator": 3117499748456915,
+    "denominator": 1152921504606846976
+  },
+  "area": {
+    "numerator": 100,
+    "denominator": 1
+  },
+  "epsilon": {
+    "numerator": 1,
+    "denominator": 4503599627370496
+  },
+  "ground_truth": [
+    [
+      {
+        "numerator": 0,
+        "denominator": 1
+      },
+      {
+        "numerator": 0,
+        "denominator": 1
+      }
+    ],
+    [
+      {
+        "numerator": 4,
+        "denominator": 1
+      },
+      {
+        "numerator": 0,
+        "denominator": 1
+      }
+    ],
+    [
+      {
+        "numerator": 0,
+        "denominator": 1
+      },
+      {
+        "numerator": 3,
+        "denominator": 1
+      }
+    ]
+  ],
+  "prediction": [
+    {
+      "numerator": 1,
+      "denominator": 1
+    },
+    {
+      "numerator": 1,
+      "denominator": 1
+    }
+  ],
+  "errors": [
+    {
+      "numerator": 5192296858534827628530496329220096,
+      "denominator": 1403997070547817743754999566440915
+    },
+    {
+      "numerator": 5192296858534827628530496329220096,
+      "denominator": 280799414109563548750999913288183
+    },
+    {
+      "numerator": 2596148429267413814265248164610048,
+      "denominator": 280799414109563548750999913288183
+    }
+  ],
+  "squared_radii": [
+    {
+      "numerator": 2,
+      "denominator": 1
+    },
+    {
+      "numerator": 10,
+      "denominator": 1
+    },
+    {
+      "numerator": 5,
+      "denominator": 1
+    }
+  ],
+  "recovered_squared_radii": [
+    {
+      "numerator": 2,
+      "denominator": 1
+    },
+    {
+      "numerator": 10,
+      "denominator": 1
+    },
+    {
+      "numerator": 5,
+      "denominator": 1
+    }
+  ],
+  "linear_rows": [
+    [
+      {
+        "numerator": 8,
+        "denominator": 1
+      },
+      {
+        "numerator": 0,
+        "denominator": 1
+      }
+    ],
+    [
+      {
+        "numerator": 0,
+        "denominator": 1
+      },
+      {
+        "numerator": 6,
+        "denominator": 1
+      }
+    ]
+  ],
+  "linear_rhs": [
+    {
+      "numerator": 8,
+      "denominator": 1
+    },
+    {
+      "numerator": 6,
+      "denominator": 1
+    }
+  ],
+  "determinant": {
+    "numerator": 48,
+    "denominator": 1
+  },
+  "recovered_prediction": [
+    {
+      "numerator": 1,
+      "denominator": 1
+    },
+    {
+      "numerator": 1,
+      "denominator": 1
+    }
+  ],
+  "circle_residuals": [
+    {
+      "numerator": 0,
+      "denominator": 1
+    },
+    {
+      "numerator": 0,
+      "denominator": 1
+    },
+    {
+      "numerator": 0,
+      "denominator": 1
+    }
+  ],
+  "exact_common_point_unique": true,
+  "all_checks": "exact rational equality; no tolerance",
+  "numerical_experiment_results_changed": false
+}

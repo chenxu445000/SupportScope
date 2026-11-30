@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "total_cells": 16,
+  "new_cells": 14,
+  "completed_cells_reused_unchanged": 2,
+  "plan_sha256": "1347771b2e376dfb5288f2c2fbfaa1fbb1037a9f3b8366b9b88a814cd22f8554",
+  "authorized_change": "empty detection list guard only",
+  "original_failure_preserved": true,
+  "n3_sample": "separate once-only analysis",
+  "privacy_guarantee": false
+}

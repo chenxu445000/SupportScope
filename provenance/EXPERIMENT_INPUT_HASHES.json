@@ -1,0 +1,15 @@
+{
+  "description": "SHA-256 of historical exact inputs. This inventory contains no input data, original runtime descriptions, or machine paths.",
+  "input_sha256": {
+    "coco_GT": "788e2dae83c86bd547be7fab269d6399df5671063d29a61360cdb2cc370d2b14",
+    "coco_detrpose_s": "b24ec5a0d97a32714f0164aef9f9f4e3f25617b8583de322470fe711f89d8b79",
+    "coco_torchvision_keypointrcnn": "f4bc00b2b4aca866e32d7cab91c0b7420ae0a7cd62e300f866d94ed824409852",
+    "coco_vitpose_plus_small": "f64c7507f2c0bd94a6b16ed42d472ce8c60438c620e91e7c55b02c34b26d61e9",
+    "coco_yolo11n_pose": "fe5f768fb6be6f1c2a8df590725235b7cd55acb85d31b0baabdc39652608df01",
+    "ochuman_GT": "e081eddf19c375cdc397815be0bfbdd1b63379e092adbacbbc5a691ed7371d25",
+    "ochuman_detrpose_s": "365c90521a4db116db06d6291bc0f791f5f8cb0b4de021d64842bf1b817c23bc",
+    "ochuman_torchvision_keypointrcnn": "59be4e17659eb67a46e50f1a42f182317d62d421ea4e9f89abe9378fb77ff628",
+    "ochuman_vitpose_plus_small": "8b9edd4142bf499afc322b0984f162a1e0df5698ae0a171ea7629b32c73f487a",
+    "ochuman_yolo11n_pose": "d622f16d55433d8da0c2f3b5a1db82c9394bf5d0a20eb3ebd0361181042387b2"
+  }
+}

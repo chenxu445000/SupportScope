@@ -1,0 +1,136 @@
+{
+  "status": "PASS",
+  "method": "exact rational true error in recorded multiset interval union; no new candidate generation or scientific rerun",
+  "circle_joints": 2537804,
+  "radius_constraints": 2538010,
+  "rows": [
+    {
+      "dataset": "coco",
+      "model": "detrpose_s",
+      "format": "error-multiset",
+      "circle_joints": 330320,
+      "exact_radius_union_checks": 330360,
+      "zero_tolerance": true
+    },
+    {
+      "dataset": "coco",
+      "model": "detrpose_s",
+      "format": "second-derivative-oracle",
+      "circle_joints": 16080,
+      "exact_radius_union_checks": 16080,
+      "zero_tolerance": true
+    },
+    {
+      "dataset": "coco",
+      "model": "torchvision_keypointrcnn",
+      "format": "error-multiset",
+      "circle_joints": 102073,
+      "exact_radius_union_checks": 102105,
+      "zero_tolerance": true
+    },
+    {
+      "dataset": "coco",
+      "model": "torchvision_keypointrcnn",
+      "format": "second-derivative-oracle",
+      "circle_joints": 9921,
+      "exact_radius_union_checks": 9921,
+      "zero_tolerance": true
+    },
+    {
+      "dataset": "coco",
+      "model": "vitpose_plus_small",
+      "format": "error-multiset",
+      "circle_joints": 102073,
+      "exact_radius_union_checks": 102105,
+      "zero_tolerance": true
+    },
+    {
+      "dataset": "coco",
+      "model": "vitpose_plus_small",
+      "format": "second-derivative-oracle",
+      "circle_joints": 9921,
+      "exact_radius_union_checks": 9921,
+      "zero_tolerance": true
+    },
+    {
+      "dataset": "coco",
+      "model": "yolo11n_pose",
+      "format": "error-multiset",
+      "circle_joints": 169032,
+      "exact_radius_union_checks": 169072,
+      "zero_tolerance": true
+    },
+    {
+      "dataset": "coco",
+      "model": "yolo11n_pose",
+      "format": "second-derivative-oracle",
+      "circle_joints": 15104,
+      "exact_radius_union_checks": 15104,
+      "zero_tolerance": true
+    },
+    {
+      "dataset": "ochuman",
+      "model": "detrpose_s",
+      "format": "error-multiset",
+      "circle_joints": 588340,
+      "exact_radius_union_checks": 588360,
+      "zero_tolerance": true
+    },
+    {
+      "dataset": "ochuman",
+      "model": "detrpose_s",
+      "format": "second-derivative-oracle",
+      "circle_joints": 0,
+      "exact_radius_union_checks": 0,
+      "zero_tolerance": true
+    },
+    {
+      "dataset": "ochuman",
+      "model": "torchvision_keypointrcnn",
+      "format": "error-multiset",
+      "circle_joints": 335623,
+      "exact_radius_union_checks": 335634,
+      "zero_tolerance": true
+    },
+    {
+      "dataset": "ochuman",
+      "model": "torchvision_keypointrcnn",
+      "format": "second-derivative-oracle",
+      "circle_joints": 0,
+      "exact_radius_union_checks": 0,
+      "zero_tolerance": true
+    },
+    {
+      "dataset": "ochuman",
+      "model": "vitpose_plus_small",
+      "format": "error-multiset",
+      "circle_joints": 335623,
+      "exact_radius_union_checks": 335634,
+      "zero_tolerance": true
+    },
+    {
+      "dataset": "ochuman",
+      "model": "vitpose_plus_small",
+      "format": "second-derivative-oracle",
+      "circle_joints": 0,
+      "exact_radius_union_checks": 0,
+      "zero_tolerance": true
+    },
+    {
+      "dataset": "ochuman",
+      "model": "yolo11n_pose",
+      "format": "error-multiset",
+      "circle_joints": 523694,
+      "exact_radius_union_checks": 523714,
+      "zero_tolerance": true
+    },
+    {
+      "dataset": "ochuman",
+      "model": "yolo11n_pose",
+      "format": "second-derivative-oracle",
+      "circle_joints": 0,
+      "exact_radius_union_checks": 0,
+      "zero_tolerance": true
+    }
+  ]
+}

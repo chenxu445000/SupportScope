@@ -1,0 +1,26 @@
+{
+  "original_cache_sha256": "68894b4a71bd8a6c8175df39e00411de449e38f98430f0e547780543a1b9110d",
+  "changes": [
+    "first 300 images only",
+    "retained GT subset",
+    "test descriptor host path omitted and rehashed",
+    "ID inventory and edge counts recomputed",
+    "test descriptor binding updated"
+  ],
+  "formal_experiment_input": false,
+  "fixture_sha256": "ccc7244087f083369558746c85ff3735a1faa14b4f3ed67d363b70802080c8af",
+  "core_sha256": {
+    "mode_b.py": "d003bfb5a1c2213c0e06b0ca65f1244b36752635f2d037954db9f3cf61dfecde",
+    "supportscope_cert.py": "e5a136a2bb6fe3e263908d7b307be7cd7b951d5f9336ae97bee1ec40b780b67f",
+    "apriori_float_bound.py": "0d7e88a622ed46e05d979d35327b7b3cf593f3730d8db95c1f754b7dee4fd1e3",
+    "semantic_contract.py": "6759b169405209b21824e43538859de6e46a0b6750511ba96a9ee0d115aab542",
+    "environment_contract.py": "0100b4fac1359e162f8786f34efb998c1949355d26ac6096902c990e1d1b04f2",
+    "oks_enclosure.py": "0c8eeb70f693f6c31b0d6477fa0150a65e7298c350f8cfa824e125b613b3b120",
+    "fixed_evaluator_arithmetic.py": "4d542956765a1440b5238abfcc1c88002f398bd11ded0bc130bd3140dee82a01",
+    "runtime_contract.py": "fcc653da2332264889d3295ef4d2b6095d7f6b1aef70a1d758fe64cc733c4112",
+    "run_mode_b.py": "cf8ec854e8c469412a54a896dc8a72fac16eae5e98118677e6a8817ba815bc8b",
+    "safe_numeric.py": "e2a64ddc1fba07a4a9758c75f458f2eb7d71045a52927a4ac7ac7d652d5adb1b",
+    "sketch_enclosure.py": "8abf205a428b8f7dca1288ea3701973f5d6807a017b8854ffe74a444347d74c5",
+    "fixed_constants.py": "359d319601042e40a73857fcdbded02e9b532005f6c1130eaf17d10ebbc0c5c8"
+  }
+}

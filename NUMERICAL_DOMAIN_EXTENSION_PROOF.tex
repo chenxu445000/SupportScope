@@ -1,0 +1,154 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,longtable,lmodern,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue,pdfauthor={},pdftitle={SupportScope Numerical Domain Extension Preparation Review}}
+\newcommand{\RN}{\operatorname{RN}}
+\newcommand{\ulp}{\operatorname{ulp}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Q}{\mathbb Q}
+\setlength{\emergencystretch}{2em}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\title{SupportScope Numerical Domain Extension\\Preparation Review}
+\author{Local review copy}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Decision scope.} This report derives a sufficient extended domain for the visible-keypoint kernel. It is a separate preparation artifact, not a revision of the TMLR manuscript or a third OCHuman experiment. The two stopped attempts, raw inputs, previous certificates, original registrations, evaluator descriptor and manuscript remain unchanged. The proposed extension is conditional on the explicitly stated numerical and trusted-source assumptions. The review uses a fresh mathematical derivation, a separate exact-rational verifier, an independent 512-bit interval reference, and an isolated implementation candidate. It is not an external human review or a machine-checked proof of hardware or libraries.
+
+\section{Read-only input diagnosis}
+All four run1 prediction files match the retained hashes, and each run2 copy matches run1. The scan covers 475,750 raw records, including five category-zero DETRPose records, and every coordinate of all 17 joints, including invisible entries and detections beyond maxDets. The person category contains 475,745 records.
+
+\begin{center}\small
+\begin{tabular}{lrrr}\toprule
+Model & Person records & Largest $|x|$ or $|y|$ & Detections above 2048\\\midrule
+DETRPose-S & 283,855 & 1031.1492919921875 & 0\\
+Keypoint R-CNN & 54,093 & 999.094482421875 & 0\\
+ViTPose+ Small & 54,093 & 13604.5009765625 & 3\\
+YOLO11n-Pose & 83,704 & 1000 & 0\\\bottomrule
+\end{tabular}
+\end{center}
+
+The three offending detections belong to three images and contain four offending coordinates. Their effective detection IDs are 20515, 42374 and 53764. All three detections are within their image's first 20 detections in stable descending score order. Thus dropping only beyond-maxDets records would not remove this obstruction; no record was dropped. Full axis ranges and exact hexadecimal offending values are supplied in the diagnostic CSVs.
+
+The GT has 4,731 images and 8,110 annotations. Actual visible counts range from four to 17; declared keypoint counts agree with positive visibility. All 8,110 supports change under the retained rule; none has zero visible keypoints. GT coordinate magnitudes are at most 996.6811222559663. Source areas range from 3081 to 852815, and target areas from 1632.93 to 451991.95. Source areas equal the stored binary64 bbox products. IDs, references, keypoint lengths, finite coordinates/scores, area legality, visibility and duplicate-ID checks found no additional input error. A separate read-only pass finds 7,556 float64 GT arrays and 554 int64 GT arrays. All prediction arrays are float64. Every one of the 18,836 integer GT coordinates is exactly representable in binary64 (range 0--987). The unmodified evaluator's subtraction therefore promotes those inputs exactly to float64; its squaring path is unchanged. No OCHuman OKS, AP, cache or certificate is computed in this phase.
+
+\section{Objects and retained assumptions}
+Set $u=2^{-53}$, $\eta=2^{-1074}$, $\epsilon=2^{-52}$ and $\gamma_j=ju/(1-ju)$. Inputs are the exact values of the binary64 coordinates and already-computed binary64 variances consumed by the fixed evaluator. For a visible joint,
+\[
+ e=\frac{(p_x-g_x)^2+(p_y-g_y)^2}{2v(A+\epsilon)},\qquad Q=\frac1n\sum_{i=1}^n\exp(-e_i).
+\]
+Retain $1\le n\le17$, the fixed COCO variances with $2^{-12}\le v\le1$, and finite binary64 target support $1\le A\le2^{40}$. The proposed coordinate bound is
+\[
+ \boxed{|p_x|,|p_y|,|g_x|,|g_y|\le C,\qquad C=2^{504}.}
+\]
+The selection is derived from the no-overflow condition $2b+15\le1023$ for $C=2^b$. It is the largest integer power supported by this particular coarse variance envelope, not a claim that every larger coordinate is unsafe or that this is a maximal domain. No AP, interval width or favorable outcome determines $C$.
+
+Basic operations retain binary64 round-to-nearest, ties-to-even, gradual underflow, the recorded operation order, and one correctly rounded multiplication for float64-array squaring. There is no changed dtype, ndarray override, reassociation, FMA substitution, FTZ/DAZ or extended-precision path. The proposed producer explicitly checks float64 prediction arrays, GT arrays that are float64 or int64 with exactly representable coordinates, and float64 subtraction. It inserts no input conversion. NumPy already performs this exact promotion for the stated integer subset. Reliable exact rational and outward interval arithmetic, truthful source summaries and metadata, fixed evaluator identity, safe IDs and the original matching/accumulation premises remain necessary.
+
+\paragraph{Exponent accuracy remains conditional.}
+For each finite nonpositive binary64 argument reachable in the extended domain, the actual array exponential must return a finite value in $[0,1]$ and satisfy
+\[
+ |\exp_{\F}(t)-\exp(t)|\le K\ulp(\exp(t)),\quad
+ \ulp(x)=\max\{\eta,2^{\lfloor\log_2x\rfloor-52}\},\quad 1\le K\le2^{20}.
+\]
+This quantified condition now explicitly covers the enlarged reachable set, contained in $[-2^{1022},0]$. The old-domain condition alone cannot be silently assumed to establish the condition on newly reachable arguments. NumPy documentation and finite probes do not prove a universal K-ulp guarantee. The future validation must state this assumption explicitly; it cannot claim unconditional soundness or change $K$ after seeing results.
+
+\section{No-overflow proof}
+\begin{lemma}
+Under the stated domain and basic-operation contract, every intermediate in the visible exponent computation is finite and its rounded exponent $e_f$ is nonnegative and at most $2^{1022}$.
+\end{lemma}
+\begin{proof}
+The largest finite binary64 number is $M=(2^{53}-1)2^{971}$. Each power in the following table is exactly representable and no larger than $2^{1023}<M$. Correct rounding is monotone. Therefore an exact nonnegative result bounded by such a power rounds to at most that same power, with no extra factor needed.
+\begin{center}
+\begin{tabular}{ll}\toprule
+Stage & Inclusive upper bound\\\midrule
+$|\RN(p-g)|$ & $2C=2^{505}$\\
+$\RN(d_f^2)$ & $(2C)^2=2^{1010}$\\
+$\RN(d_{fx}^2+d_{fy}^2)$ & $2(2C)^2=2^{1011}$\\
+Variance division & $2^{1011}/2^{-12}=2^{1023}$\\
+Division by $T_f=\RN(A+\epsilon)$ & $2^{1023}$\\
+Final division by two & $2^{1022}$\\\bottomrule
+\end{tabular}
+\end{center}
+The difference bound also applies to negative results by symmetry. For the support addition, monotonicity gives $1\le T_f\le\RN(2^{40}+2^{-52})=2^{40}$, so its denominator is positive and division does not enlarge the preceding bound. Squared differences and every subsequent operand are nonnegative. Underflow is permitted; overflow, division by zero and NaN are excluded by these bounds. Negation of $e_f$ is finite.
+\end{proof}
+
+At the next dyadic coordinate bound $2^{505}$, this same coarse variance class allows variance division to reach $2^{1025}$, which overflows. This is a negative control for the sufficient proof, using $v=2^{-12}$. It is not a claim about the first overflow point for the actual, larger COCO variance constants.
+
+\section{Error proof with underflow}
+For a non-overflowing basic operation, use $|\RN(z)-z|\le u|z|+\eta/2$. A difference of binary64 inputs has a relative error representation $d_f=d(1+\theta)$, $|\theta|\le u$: an exact subnormal difference is an integer multiple of $\eta$ and representable, while a normal difference has the usual relative bound. This also covers equal inputs and signed zero. The no-overflow lemma supplies the missing finiteness premise at the extended range.
+
+Let $S=d_x^2+d_y^2$. Subtraction, two correctly rounded squares, and their nonnegative sum give
+\[
+ (1-u)^4 S-2\eta\ \le S_f\le\ (1+u)^4 S+2\eta.
+\]
+The additive allowance follows from $(1+u)\eta+\eta/2<2\eta$ and remains valid for squares rounded to zero. After division by $v\ge2^{-12}$, its propagated allowance is bounded by
+\[
+ 2\cdot2^{12}(1+u)\eta+\eta/2<2^{14}\eta.
+\]
+Write $T=A+\epsilon$ exactly. Since $T\ge1$, its rounded value has $T_f=T(1+\theta_A)$, $|\theta_A|\le u$. The support division and final halving admit the respective conservative allowances
+\[
+ 2^{14}(1+u)\eta+\eta/2<2^{16}\eta,\qquad
+ 2^{15}(1+u)\eta+\eta/2<2^{17}\eta.
+\]
+The multiplicative coefficients are
+\[
+ a_- =\frac{(1-u)^7}{1+u},\qquad a_+=\frac{(1+u)^7}{1-u},\qquad
+ 1-\gamma_8\le a_-\le a_+\le1+\gamma_8.
+\]
+These rational inequalities are checked independently. With $r=\gamma_8$ and $b=2^{17}\eta$, the exponent obeys
+\[
+ e_f\ge0,\qquad |e_f-e|\le re+b.
+\]
+Every coefficient depends on the lower support/variance bounds and rounding model, not on the upper coordinate bound, once overflow has been excluded.
+
+Project $e_f$ to $[(1-r)e,(1+r)e]$, obtaining $z$. Then $|e_f-z|\le b$. The real exponential is 1-Lipschitz on nonnegative exponents, and
+\[
+ |e^{-e_f}-e^{-e}|\le b+re\,e^{-(1-r)e}\le b+\frac{r}{1-r}.
+\]
+The last step uses $\sup_{x\ge0}xe^{-cx}\le1/c$ for $c>0$; it does not require a rounded constant for Euler's number. The conditional exponential error contributes at most $K(2u+\eta)$ per term. Averaging term errors introduces no extra factor of $n$.
+
+Nonnegative returned terms lie in $[0,1]$. Their sum is at most $n$, so no reduction overflow is possible. A tree with at most $n-1$ additions and the final division by exact $n$ has error at most $\gamma_n+2n\eta$, since
+\[
+ \gamma_{n-1}+u(1+\gamma_{n-1})\le\gamma_n.
+\]
+\begin{proposition}[Conditional extended visible-kernel bound]
+Under all the stated source, arithmetic and extended-reach exponential assumptions,
+\[
+ \boxed{|\widehat Q-Q|\le\delta(n,K)=
+ \frac{r}{1-r}+2^{17}\eta+K(2u+\eta)+\gamma_n+2n\eta,\qquad r=\gamma_8.}
+\]
+The exact rational formula and its upward binary64 serialization are unchanged from the reviewed 2048-domain implementation.
+\end{proposition}
+The proof above establishes the proposition for every hidden prediction in the extended domain under those premises. It does not infer a universal transcendental guarantee from tests. The finite-term moment bound, Taylor/sensitivity argument and matching/AP proof are unchanged mathematical components. New AP certificates would additionally require newly produced truthful source records, correctly propagated domain profiles and all prior evaluator/ID/accumulation conditions. No OCHuman AP certificate is issued by this report.
+
+\section{Exact arithmetic and implementation review}
+For a coordinate bounded by $2^{504}$, a common denominator $2^{1074}$ gives a numerator of at most 1579 bits. Differences, squares and their sum can be represented with numerator at most 3160 bits and denominator at most 2149 bits. With the retained variance/support domains, a coarse bound for exact target-exponent numerator/denominator is 3276/2307 bits. Even a general nonnegative finite source area gives conservative bounds 4298/4313 bits, because adding $\epsilon$ keeps the source denominator positive. These are below the existing 16,384-bit rational cap for visible kernels. The robust source routine bounds very small interval endpoints before constructing enormous denominators. Its Q/D outputs remain finite under the tested extreme cases.
+
+For the keypoint-result loader, each coordinate extent is at most $2C=2^{505}$, so its detection-area product is at most $2^{1010}$ and remains finite. The four current prediction files have no supplied bbox or area fields; the loader uses this keypoint-derived area branch. The input scan retains 12 zero-area Keypoint R-CNN detections and 65 zero-area YOLO11n-Pose detections. These are legal nonnegative areas under the unchanged protocol, not records to remove.
+
+This review does not extend the zero-visible expanded-bbox kernel. Changed zero-visible records still receive no certificate. The old target-aware \texttt{build\_payload} helper computes target kernels and uses a different legacy interval helper; it is outside the proposed source-only path and must not be substituted for the reviewed producer.
+
+The isolated candidate retains legacy schema v2 at 2048. A separate v3 schema and fixed profile \texttt{visible-binary64-c504-v1} require the exact extended limit and a truthful float64-subtraction/exact-input attestation. Float64 prediction arrays may pair with float64 GT or int64 GT whose coordinates are exactly binary64-representable; object arrays and inexact integer conversion are rejected. A v2 record cannot acquire the extension merely by changing a number. The GT validator receives the explicitly validated profile, and the proposed producer uses the same domain for all person detections and changed visible GT, including ignored entries and detections beyond maxDets. Source-only schema checks still reject detection coordinates, target oracles, target-derived error fields and mismatched evaluator/ID metadata. New certificates explicitly identify their extended domain and exponential assumption.
+
+The original source, package, caches and manuscript are not installed over or edited. The producer is supplied as review-only code whose direct entry point refuses to run. Finalizing an executable future controller and a new preregistration requires the user's approval and a new content-hash lock; no third START record is created here. The prior metadata-only repair remains a separately recorded earlier deviation.
+
+\section{Validation evidence and its limits}
+The independent exact verifier passes 174 rational/envelope checks, including all 68 $n,K$ formula/serialization combinations. The synthetic boundary audit uses 348 cases, 2,816 exact exponent-operation replays and error checks, and 2,816 exponential probes against a separate 512-bit interval context. It checks 1,392 complete-mean inequalities over the original four $K$ values. Thirty-six synthetic calls use unmodified pycocotools \texttt{computeOks}; eleven cases exercise the original source Q/D enclosure at extreme exponents. There are no OCHuman kernel calls and no AP calls in that audit. The sampled exponential-error upper bound is at most one ulp, and the largest sampled absolute real-OKS error upper bound is approximately $2.15\times10^{-16}$. These are finite observations, not replacements for the universal assumptions.
+
+The final candidate regression report records all 97 tests: the original 67 and 30 added domain/profile checks. The added tests include bit-identical unmodified official kernel results for synthetic int64 GT versus equal float64 GT. Existing rejection behavior at 2048 is retained for legacy inputs. Tests cover inclusive new endpoints and adjacent floats outside them, NaN/infinity, retained support/visibility restrictions, profile spoofing, missing dtype attestations, exact identity, source provenance, fixed F, forbidden information, resource limits, preserved old outputs and an explicit overflow negative control outside the sufficient abstract domain. Full test counts and logs are supplied separately.
+
+An initial synthetic-audit harness invocation selected the evaluator's default segmentation parameters and failed before any synthetic kernel was evaluated. Its log is retained; selecting keypoint parameters corrected that test harness. This was neither an OCHuman attempt nor a change to any experimental rule, input or evaluator. A separate initial diagnostic demanding float64 for every raw GT array also reported failure: 554 GT arrays are int64. That over-restrictive candidate premise was rejected after proving and checking exact mixed-type promotion, without converting or editing any GT. Both the initial diagnostic and its resolution are retained. Candidate development logs are distinguished from the two immutable OCHuman failures.
+
+\section{Final runtime binding and decision}
+The final decision is \textbf{HOLD}. The mathematical extension is conditionally supported, but the final actual-runtime capture on 10 November 2026 no longer matches the original evaluator descriptor. Its platform field changed from macOS 27.2 to 27.2.1, changing the legacy runtime digest. The recorded package/module-file contents, semantics and dynamic context match; these do not waive the full evaluator binding. The original descriptor is not edited, and the current observation is not adopted as a replacement evaluator. The earlier synthetic boundary audit had confirmed all four critical fields matched. The 97-test regression log is not a separate attestation of the platform at each test call.
+
+Before a new formal validation, the original target environment must be restored and observed to match, or the user must separately authorize a full review and explicit registration for a new evaluator. Ignoring the platform field or merely recomputing a hash is insufficient. Formal execution also requires the user's approval. No third OCHuman attempt is made. This additional runtime obstruction does not alter the frozen inputs, the two recorded failures or the conditional mathematical derivation above.
+
+A future revised validation, only after those prerequisites, can use the proposed domain. A new plan must preserve the four models, fixed data hashes, support formula and multiplication order, $K$ values, grids, exact inclusion criteria and all unfavorable outcomes. It must distinguish both earlier failures, specify the new numerical profile and its proof/code hashes, regenerate all four source records under one declared version, freeze certificates before official validation, and stop on any new error without adaptive repair or retry. None of those future empirical stages is executed here.
+
+\paragraph{Primary numerical references.}
+The mixed rounding model and gradual-underflow discussion follow Goldberg's floating-point analysis, available at \url{https://docs.oracle.com/cd/E19957-01/806-3568/ncg_goldberg.html}. NumPy documents machine limits at \url{https://numpy.org/doc/stable/reference/generated/numpy.finfo.html} and the exponential interface at \url{https://numpy.org/doc/stable/reference/generated/numpy.exp.html}; these pages do not establish the universal K-ulp assumption used above. NumPy documents array promotion at \url{https://numpy.org/doc/stable/reference/arrays.promotion.html}. The original evaluator descriptor and installed-module hashes, rather than mutable documentation URLs, bind the actual reviewed program.
+\end{document}

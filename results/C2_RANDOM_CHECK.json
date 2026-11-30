@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "fixtures": 100000,
+  "seed": 20261112,
+  "failures": 0,
+  "first_failures": [],
+  "zero_tolerance": true,
+  "interval_precision_bits": 192,
+  "seconds": 46.02611608299776,
+  "plan_sha256": "98d0c794e99e388553697e751f1cf3a241869333e67fb75448f1f54fabebff35"
+}

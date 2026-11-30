@@ -1,0 +1,25 @@
+dataset,model,format,detections,joints,one_candidate,two_candidates,more_than_two_candidates,circle_or_continuum,no_bounded_localization,one_candidate_percent,two_candidates_percent,more_than_two_candidates_percent,circle_or_continuum_percent,no_bounded_localization_percent,result_origin
+coco,detrpose_s,joint-error,100000,1700000,165880,122440,0,330320,1081360,9.75764705882353,7.20235294117647,0.0,19.430588235294117,63.60941176470588,unchanged prior joint-error analysis; not rerun
+coco,torchvision_keypointrcnn,joint-error,29005,493085,134392,65434,0,102073,191186,27.255341371163187,13.270328645162598,0.0,20.700893355101048,38.773436628573165,unchanged prior joint-error analysis; not rerun
+coco,vitpose_plus_small,joint-error,29005,493085,134392,65434,0,102073,191186,27.255341371163187,13.270328645162598,0.0,20.700893355101048,38.773436628573165,unchanged prior joint-error analysis; not rerun
+coco,yolo11n_pose,joint-error,72738,1236546,152385,91913,0,169032,823216,12.323439645593451,7.433043331990884,0.0,13.66968960313648,66.57382741927918,unchanged prior joint-error analysis; not rerun
+ochuman,detrpose_s,joint-error,94620,1608540,19480,825580,0,588340,175140,1.2110360948437713,51.32480385940045,0.0,36.57602546408545,10.888134581670334,unchanged prior joint-error analysis; not rerun
+ochuman,torchvision_keypointrcnn,joint-error,54093,919581,16802,469586,0,335623,97570,1.8271364893359041,51.06521339610105,0.0,36.49738304727914,10.610267067283905,unchanged prior joint-error analysis; not rerun
+ochuman,vitpose_plus_small,joint-error,54093,919581,16802,469586,0,335623,97570,1.8271364893359041,51.06521339610105,0.0,36.49738304727914,10.610267067283905,unchanged prior joint-error analysis; not rerun
+ochuman,yolo11n_pose,joint-error,83704,1422968,19440,725549,0,523694,154285,1.366158620573337,50.988427006088685,0.0,36.80293583552125,10.842478537816733,unchanged prior joint-error analysis; not rerun
+coco,detrpose_s,OKS,100000,1700000,0,0,0,1237,1698763,0.0,0.0,0.0,0.07276470588235294,99.92723529411765,new actual aggregate-record reconstruction
+coco,detrpose_s,sensitivity,100000,1700000,0,18,4,3892,1696086,0.0,0.0010588235294117646,0.00023529411764705883,0.22894117647058823,99.76976470588235,new actual aggregate-record reconstruction
+coco,torchvision_keypointrcnn,OKS,29005,493085,0,0,0,341,492744,0.0,0.0,0.0,0.06915643347495867,99.93084356652504,new actual aggregate-record reconstruction
+coco,torchvision_keypointrcnn,sensitivity,29005,493085,0,4,2,1197,491882,0.0,0.0008112191609965828,0.0004056095804982914,0.24275733392822738,99.75602583733028,new actual aggregate-record reconstruction
+coco,vitpose_plus_small,OKS,29005,493085,0,0,0,350,492735,0.0,0.0,0.0,0.07098167658720099,99.9290183234128,new actual aggregate-record reconstruction
+coco,vitpose_plus_small,sensitivity,29005,493085,0,2,6,1252,491825,0.0,0.0004056095804982914,0.001216828741494874,0.2539115973919304,99.74446596428608,new actual aggregate-record reconstruction
+coco,yolo11n_pose,OKS,72738,1236546,0,0,0,992,1235554,0.0,0.0,0.0,0.08022346115712638,99.91977653884287,new actual aggregate-record reconstruction
+coco,yolo11n_pose,sensitivity,72738,1236546,0,14,6,2979,1233547,0.0,0.0011321859437497675,0.00048522254732132893,0.2409129947450398,99.75746959676388,new actual aggregate-record reconstruction
+ochuman,detrpose_s,OKS,94620,1608540,0,0,0,0,1608540,0.0,0.0,0.0,0.0,100.0,new actual aggregate-record reconstruction
+ochuman,detrpose_s,sensitivity,94620,1608540,0,0,0,0,1608540,0.0,0.0,0.0,0.0,100.0,new actual aggregate-record reconstruction
+ochuman,torchvision_keypointrcnn,OKS,54093,919581,0,0,0,0,919581,0.0,0.0,0.0,0.0,100.0,new actual aggregate-record reconstruction
+ochuman,torchvision_keypointrcnn,sensitivity,54093,919581,0,0,0,0,919581,0.0,0.0,0.0,0.0,100.0,new actual aggregate-record reconstruction
+ochuman,vitpose_plus_small,OKS,54093,919581,0,0,0,0,919581,0.0,0.0,0.0,0.0,100.0,new actual aggregate-record reconstruction
+ochuman,vitpose_plus_small,sensitivity,54093,919581,0,0,0,0,919581,0.0,0.0,0.0,0.0,100.0,new actual aggregate-record reconstruction
+ochuman,yolo11n_pose,OKS,83704,1422968,0,0,0,0,1422968,0.0,0.0,0.0,0.0,100.0,new actual aggregate-record reconstruction
+ochuman,yolo11n_pose,sensitivity,83704,1422968,0,0,0,0,1422968,0.0,0.0,0.0,0.0,100.0,new actual aggregate-record reconstruction

@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "phase": "C1",
+  "cells": 12,
+  "plan_sha256": "c1f19fcf7388edc26cfa182c7b04057d14a84d77f1c600a3897893bc1748775b",
+  "counts": {
+    "slices": 360,
+    "aggregates": 36,
+    "precision_cells": 36360
+  },
+  "official_checks": "zero tolerance",
+  "new_prediction_or_official_runs": 0
+}

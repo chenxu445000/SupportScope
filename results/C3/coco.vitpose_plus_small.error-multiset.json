@@ -1,0 +1,55 @@
+{
+  "counts": {
+    "detections": 29005,
+    "joints": 493085,
+    "circle_or_continuum": 102073,
+    "no_bounded_localization": 191186,
+    "more_than_two_candidates": 64836,
+    "one_candidate": 134392,
+    "two_candidates": 598
+  },
+  "percentages": {
+    "one_candidate": 27.255341371163187,
+    "two_candidates": 0.12127726456898912,
+    "more_than_two_candidates": 13.14905138059361,
+    "circle_or_continuum": 20.700893355101048,
+    "no_bounded_localization": 38.773436628573165
+  },
+  "checks": {
+    "detection_identities_verified": 29005,
+    "finite_joint_truth_enclosed": 199826
+  },
+  "errors_pixels": {
+    "one_candidate": {
+      "count": 134392,
+      "median": 2.842170943040401e-14,
+      "p95": 2.7286321310400557e-12,
+      "max": 4.964568390465145e-08
+    },
+    "two_candidates": {
+      "count": 598,
+      "median": 8.526512829121202e-14,
+      "p95": 5.376754273334052e-12,
+      "max": 3.764930388214731e-10
+    },
+    "more_than_two_candidates": {
+      "count": 64836,
+      "median": 2.842170943040401e-14,
+      "p95": 2.477501978330713e-12,
+      "max": 1.610750549535794e-08
+    }
+  },
+  "one_candidate_diameter_pixels": {
+    "count": 134392,
+    "median": 1.9076451502030335e-12,
+    "p95": 1.4484907492817814e-10,
+    "max": 2.9735704509694986e-06
+  },
+  "zero_tolerance_validation": true,
+  "elapsed_seconds": 35.95140491699567,
+  "scope": "per-joint unlabeled multiset attack; outward binary64 enclosures, both circle intersections, all remaining anchors",
+  "dataset": "coco",
+  "model": "vitpose_plus_small",
+  "format": "error-multiset",
+  "record_sha256": "919c15ddb13c50ce832e9b3d888bbbd4d008a21dd6ff566de0b8338183479efa"
+}

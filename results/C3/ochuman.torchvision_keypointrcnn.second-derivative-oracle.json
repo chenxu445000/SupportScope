@@ -1,0 +1,54 @@
+{
+  "counts": {
+    "detections": 54093,
+    "joints": 919581,
+    "no_bounded_localization": 919581,
+    "one_candidate": 0,
+    "two_candidates": 0,
+    "more_than_two_candidates": 0,
+    "circle_or_continuum": 0
+  },
+  "percentages": {
+    "one_candidate": 0.0,
+    "two_candidates": 0.0,
+    "more_than_two_candidates": 0.0,
+    "circle_or_continuum": 0.0,
+    "no_bounded_localization": 100.0
+  },
+  "checks": {
+    "detection_identities_verified": 54093
+  },
+  "errors_pixels": {
+    "one_candidate": {
+      "count": 0,
+      "median": null,
+      "p95": null,
+      "max": null
+    },
+    "two_candidates": {
+      "count": 0,
+      "median": null,
+      "p95": null,
+      "max": null
+    },
+    "more_than_two_candidates": {
+      "count": 0,
+      "median": null,
+      "p95": null,
+      "max": null
+    }
+  },
+  "one_candidate_diameter_pixels": {
+    "count": 0,
+    "median": null,
+    "p95": null,
+    "max": null
+  },
+  "zero_tolerance_validation": true,
+  "elapsed_seconds": 0.13140445802127942,
+  "scope": "per-joint radius-union attack; outward binary64 enclosures, both circle intersections, all remaining anchors; oracle-granted multiset for n<=3 only",
+  "dataset": "ochuman",
+  "model": "torchvision_keypointrcnn",
+  "format": "second-derivative-oracle",
+  "record_sha256": "38365897d07b7593d74d644246a87287337f2fec46ba37f48db450e1ec699e20"
+}

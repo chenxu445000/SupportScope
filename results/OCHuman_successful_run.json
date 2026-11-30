@@ -1,0 +1,74 @@
+{
+  "source_record_sha256": "899899ff195768f1327e094dfb3b7cf3749bc95a2975d29ff6a320b62bd08e69",
+  "status": "COMPLETED",
+  "completed_cells": 16,
+  "K_values": [
+    1,
+    4,
+    16,
+    1048576
+  ],
+  "images": 4731,
+  "annotations": 8110,
+  "exact_validation": {
+    "aggregates": 48,
+    "precision_cells": 48480,
+    "slices": 480
+  },
+  "violation_count": 0,
+  "overall_AP_unit_interval": [
+    {
+      "model": "detrpose_s",
+      "K": 4,
+      "area": "all",
+      "source_AP": 0.42893998134668954,
+      "official_target_AP": 0.3811337161412962,
+      "oks_only_lower": 0.3295064715550479,
+      "oks_only_upper": 0.41698083256534063,
+      "supportscope_lower": 0.36746524161060273,
+      "supportscope_upper": 0.41696524260844375,
+      "oks_only_direction": "decrease",
+      "supportscope_direction": "decrease"
+    },
+    {
+      "model": "torchvision_keypointrcnn",
+      "K": 4,
+      "area": "all",
+      "source_AP": 0.34798315644390465,
+      "official_target_AP": 0.29557923970456895,
+      "oks_only_lower": 0.21324482457853355,
+      "oks_only_upper": 0.33664039060621453,
+      "supportscope_lower": 0.27738451414165105,
+      "supportscope_upper": 0.336469014758436,
+      "oks_only_direction": "decrease",
+      "supportscope_direction": "decrease"
+    },
+    {
+      "model": "vitpose_plus_small",
+      "K": 4,
+      "area": "all",
+      "source_AP": 0.45912799031273405,
+      "official_target_AP": 0.41755649450796223,
+      "oks_only_lower": 0.37559315194739096,
+      "oks_only_upper": 0.4467111505622484,
+      "supportscope_lower": 0.4076647078864053,
+      "supportscope_upper": 0.446652072779123,
+      "oks_only_direction": "decrease",
+      "supportscope_direction": "decrease"
+    },
+    {
+      "model": "yolo11n_pose",
+      "K": 4,
+      "area": "all",
+      "source_AP": 0.3278997380644076,
+      "official_target_AP": 0.2536944587965498,
+      "oks_only_lower": 0.19710150251565756,
+      "oks_only_upper": 0.31699628176159694,
+      "supportscope_lower": 0.23498654415257805,
+      "supportscope_upper": 0.31691455416406944,
+      "oks_only_direction": "decrease",
+      "supportscope_direction": "decrease"
+    }
+  ],
+  "provenance": "Exact numeric fields from the successful run used in the 20261113 manuscript. No annotation, prediction or runtime descriptor is exported."
+}

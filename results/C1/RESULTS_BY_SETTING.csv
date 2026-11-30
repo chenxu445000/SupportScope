@@ -1,0 +1,4 @@
+setting,format,K,numeric_slots_per_pair,mean_record_MiB,mean_width_AP_points,determined_models,determined_slices,exact_containment
+COCO053,error-multiset,4,12.739262773272275,18.77526021003723,0.0,4,120,PASS
+COCOFULL,error-multiset,4,12.739262773272275,18.77526021003723,0.0,4,120,PASS
+OCH053,error-multiset,4,29.468627510620394,27.724735736846924,0.0,4,119,PASS

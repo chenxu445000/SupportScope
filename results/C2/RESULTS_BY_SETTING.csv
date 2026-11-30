@@ -1,0 +1,4 @@
+setting,format,K,numeric_slots_per_pair,mean_record_MiB,mean_width_AP_points,determined_models,determined_slices,exact_containment
+COCO053,second-derivative,4,6.0,8.307430982589722,0.8454793038254458,4,94,PASS
+COCOFULL,second-derivative,4,6.0,8.307430982589722,4.301292203187374,4,113,PASS
+OCH053,second-derivative,4,6.0,8.456840753555298,2.2184096099639143,4,118,PASS
